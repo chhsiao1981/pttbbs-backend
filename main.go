@@ -26,6 +26,10 @@ func withPrefix(path string) string {
 	return types.API_PREFIX + path
 }
 
+func withZKPrefix(path string) string {
+	return types.API_PREFIX + "/zk" + path
+}
+
 func initGin() (*gin.Engine, error) {
 	if types.IS_ALL_GUEST {
 		return initGinAllGuest()
@@ -218,6 +222,13 @@ func initGinCore() (*gin.Engine, error) {
 	router.GET(api.ZK_ISSUER_CERT_STATUS_R, api.ZKProxyWrapper(zkProxy))
 
 	router.POST(api.ZK_LINK_VERIFY_R, api.ZKProxyWrapper(zkLinkVerifyProxy))
+
+	router.POST(withZKPrefix(api.ZK_CREATE_CHALLENGE_R), api.ZKProxyWrapper(zkProxy))
+	router.GET(withZKPrefix(api.ZK_GET_CHALLENGE_R), api.ZKProxyWrapper(zkProxy))
+	router.GET(withZKPrefix(api.ZK_SMT_ROOT_STATUS_R), api.ZKProxyWrapper(zkProxy))
+	router.GET(withZKPrefix(api.ZK_ISSUER_CERT_STATUS_R), api.ZKProxyWrapper(zkProxy))
+
+	router.POST(withZKPrefix(api.ZK_LINK_VERIFY_R), api.ZKProxyWrapper(zkLinkVerifyProxy))
 
 	// static
 	initGinStatic(router)
